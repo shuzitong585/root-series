@@ -179,6 +179,12 @@ body.playing .foot{display:none}
 .pctl button.pri{background:var(--pink);border-color:var(--pink);color:#fff;min-width:88px;font-weight:600}
 .pctl button:hover{transform:translateY(-1px)}
 .pctl button.pri:hover{background:var(--pink-d)}
+a.dlpdf{display:block;width:100%;margin:12px 0 0;padding:14px;
+border:1.5px solid var(--pink-l);border-radius:14px;background:var(--card);
+color:var(--pink-d);text-align:center;text-decoration:none;font-size:15.5px;
+font-weight:600;font-family:inherit;transition:.18s}
+a.dlpdf:hover{background:var(--pink-l);color:var(--pink-d)}
+a.dlpdf small{display:block;font-size:12px;font-weight:400;opacity:.75;margin-top:3px}
 </style>
 <style>
 /* wb-suite-back：四阶通关合集入口（外链导航，独立于本站样式） */
@@ -14394,6 +14400,7 @@ function renderIntro(){
   s += '<button class="btn" id="play">▶ 先看一遍 · ' + playMin() + ' 分钟拆完 ' + NP + ' 个词</button>';
   s += '<button class="btn ghost" id="go">✍️ 已经会了？直接考我（' + TOTALQ + ' 题）</button>';
   s += '<button class="btn ghost" id="home">← 回到期目录</button>';
+  s += '<a class="dlpdf" id="dlpdf" href="pdf/ep' + EP.id + '.pdf" download="第' + EP.id + '期_词根词缀导图.pdf">📄 下载本期思维导图 PDF<small>完整 3:4 竖版 · 每词含拆块与串句</small></a>';
   app.innerHTML = s;
   bindChnav();
   document.getElementById("go").onclick = function(){ resetRun(); S.phase = "quiz"; render(); };
@@ -14771,6 +14778,7 @@ function renderResult(){
   }
   s += '<button class="btn ghost" id="again">重做一遍</button>';
   s += '<button class="btn ghost" id="home">← 回到期目录</button>';
+  s += '<a class="dlpdf" id="dlpdf" href="pdf/ep' + EP.id + '.pdf" download="第' + EP.id + '期_词根词缀导图.pdf">📄 下载本期思维导图 PDF<small>完整 3:4 竖版 · 每词含拆块与串句</small></a>';
   app.innerHTML = s;
   bindHead();
   var nx = document.getElementById("nexp");
